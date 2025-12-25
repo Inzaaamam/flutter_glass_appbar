@@ -1,0 +1,19 @@
+name: flutter_glass_appbar
+description: A Flutter AppBar with a glass blur effect that appears on scroll.
+version: 0.0.1
+homepage: https://github.com/Inzaaamam/flutter_glass_appbar
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
