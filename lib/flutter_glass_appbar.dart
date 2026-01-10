@@ -26,6 +26,12 @@ class GlassAppBar extends StatefulWidget implements PreferredSizeWidget {
     this.glassEffect = true,
     this.glassOpacity = 0.2,
     this.blurSigma = 7,
+    this.glassGradientTopOpacity = 0.3,
+    this.glassGradientBottomOpacity = 0.1,
+    this.glassGradientBegin = Alignment.topCenter,
+    this.glassGradientEnd = Alignment.bottomCenter,
+    this.glassColor = Colors.white,
+    this.glassBorderColor,
 
     /// AppBar styling
     this.elevation = 0,
@@ -67,6 +73,12 @@ class GlassAppBar extends StatefulWidget implements PreferredSizeWidget {
   final bool glassEffect;
   final double glassOpacity;
   final double blurSigma;
+  final double glassGradientBottomOpacity;
+  final double glassGradientTopOpacity;
+  final Alignment glassGradientBegin;
+  final Alignment glassGradientEnd;
+  final Color glassColor;
+  final Color? glassBorderColor;
 
   /// AppBar params
   final double elevation;
@@ -82,7 +94,8 @@ class GlassAppBar extends StatefulWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => Size.fromHeight(
-      toolbarHeight ?? kToolbarHeight + (bottom?.preferredSize.height ?? 0));
+        toolbarHeight ?? kToolbarHeight + (bottom?.preferredSize.height ?? 0),
+      );
 
   @override
   State<GlassAppBar> createState() => _GlassAppBarState();
@@ -120,7 +133,7 @@ class _GlassAppBarState extends State<GlassAppBar> {
       elevation: widget.elevation,
       scrolledUnderElevation: widget.scrolledUnderElevation,
       backgroundColor: _isScrolled
-          ? (widget.scrolledColor ?? Colors.white.withOpacity(widget.glassOpacity))
+          ? (widget.scrolledColor ?? Colors.white.withValues(alpha: widget.glassOpacity))
           : widget.backgroundColor,
       foregroundColor: widget.foregroundColor,
       shadowColor: widget.shadowColor,
@@ -145,14 +158,20 @@ class _GlassAppBarState extends State<GlassAppBar> {
                 child: Container(
                   decoration: BoxDecoration(
                     border: Border.all(
-                      color: Colors.white.withOpacity(0.2),
+                      color: (widget.glassBorderColor ?? widget.glassColor).withValues(
+                        alpha: 0.2,
+                      ),
                     ),
                     gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
+                      begin: widget.glassGradientBegin,
+                      end: widget.glassGradientEnd,
                       colors: [
-                        Colors.white.withOpacity(0.3),
-                        Colors.white.withOpacity(0.1),
+                        widget.glassColor.withValues(
+                          alpha: widget.glassGradientTopOpacity,
+                        ),
+                        widget.glassColor.withValues(
+                          alpha: widget.glassGradientBottomOpacity,
+                        ),
                       ],
                     ),
                   ),
@@ -170,12 +189,7 @@ class _GlassAppBarState extends State<GlassAppBar> {
       centerTitle: widget.centerTitle,
       leading: widget.leading,
       actions: widget.actions
-          ?.map(
-            (action) => Padding(
-              padding: widget.actionsPadding,
-              child: action,
-            ),
-          )
+          ?.map((action) => Padding(padding: widget.actionsPadding, child: action))
           .toList(),
     );
   }
