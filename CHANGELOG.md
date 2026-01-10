@@ -1,3 +1,11 @@
+## [0.0.3] - 2026-01-10
+
+### 🛠 Fixed
+- Replaced deprecated `Color.withOpacity()` usage to `Color.withAlpha()` for Flutter 3.13+ compatibility.
+- Fixed potential precision loss in gradient and border color opacity calculations.
+- Improved documentation and examples for better clarity.
+
+
 ## [0.0.2] - 2025-01-10
 
 ### ✨ Added

@@ -9,7 +9,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          appBar: GlassAppBar(title: 'Test AppBar', scrollController: controller),
+          appBar: FlutterGlassAppBar(title: 'Test AppBar', scrollController: controller),
           body: ListView(
             controller: controller,
             children: const [SizedBox(height: 1000)],

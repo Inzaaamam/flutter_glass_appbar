@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp(
       home: Scaffold(
-        appBar: GlassAppBar(title: 'Glass AppBar', scrollController: controller),
+        appBar: FlutterGlassAppBar(title: 'Glass AppBar', scrollController: controller),
         body: ListView.builder(
           controller: controller,
           itemCount: 50,

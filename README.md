@@ -16,10 +16,10 @@ A Flutter AppBar with a smooth glass (blur) effect that appears when the user sc
 
 ## 🎥 Demo
 
-Here’s how **GlassAppBar** looks in action:
+Here’s how **FlutterGlassAppBar** looks in action:
 
 <p align="center">
-  <img src="example/assets/flutter_glass_app_bar.gif" alt="GlassAppBar Demo" width="350">
+  <img src="example/assets/flutter_glass_appbar.gif" alt="FlutterGlassAppBar Demo" width="350">
 </p>
 
 ---
@@ -31,7 +31,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  flutter_glass_appbar: ^0.0.2
+  flutter_glass_appbar: ^0.0.3
 ```
 
 Then run:
@@ -64,7 +64,7 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true, 
-      appBar: GlassAppBar(
+      appBar: FlutterGlassAppBar(
         title: 'Glass AppBar',
         scrollController: scrollController,
       ),
@@ -91,7 +91,7 @@ To make the glass blur effect visible behind the AppBar, you **must** enable the
 ```dart
 Scaffold(
   extendBodyBehindAppBar: true, 
-  appBar: GlassAppBar(...),
+  appBar: FlutterGlassAppBar(...),
   body: ...,
 )
 ```
@@ -105,7 +105,7 @@ Without this, the blur effect won't work because there will be no content behind
 ### Custom Colors & Opacity
 
 ```dart
-GlassAppBar(
+FlutterGlassAppBar(
   title: 'Custom Glass',
   scrollController: scrollController,
   backgroundColor: Colors.blue.shade50,
@@ -119,7 +119,7 @@ GlassAppBar(
 ### Custom Blur Intensity
 
 ```dart
-GlassAppBar(
+FlutterGlassAppBar(
   title: 'Strong Blur',
   scrollController: scrollController,
   blurSigma: 15.0, 
@@ -129,7 +129,7 @@ GlassAppBar(
 ### Custom Scroll Threshold
 
 ```dart
-GlassAppBar(
+FlutterGlassAppBar(
   title: 'Late Activation',
   scrollController: scrollController,
   scrollThreshold: 50.0, 
@@ -139,7 +139,7 @@ GlassAppBar(
 ### With Custom Widget Title
 
 ```dart
-GlassAppBar(
+FlutterGlassAppBar(
   titleWidget: Row(
     children: [
       Icon(Icons.home),
@@ -154,7 +154,7 @@ GlassAppBar(
 ### With Actions
 
 ```dart
-GlassAppBar(
+FlutterGlassAppBar(
   title: 'With Actions',
   scrollController: scrollController,
   actions: [
@@ -173,7 +173,7 @@ GlassAppBar(
 ### Disable Glass Effect
 
 ```dart
-GlassAppBar(
+FlutterGlassAppBar(
   title: 'Regular AppBar',
   scrollController: scrollController,
   glassEffect: false, 
@@ -220,4 +220,4 @@ You are free to:
 
 **No attribution is required, but it is appreciated!** ⭐
 
-**Enjoy building beautiful apps with GlassAppBar! 🎉**
+**Enjoy building beautiful apps with FlutterGlassAppBar! 🎉**
