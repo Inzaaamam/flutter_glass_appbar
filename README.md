@@ -12,14 +12,12 @@ A Flutter AppBar with a smooth glass (blur) effect that appears when the user sc
 
 ---
 
----
-
 ## 🎥 Demo
 
 Here’s how **FlutterGlassAppBar** looks in action:
 
 <p align="center">
-  <img src="example/assets/flutter_glass_appbar.gif" alt="FlutterGlassAppBar Demo" width="350">
+![FlutterGlassAppBar Demo](example/assets/flutter_glass_appbar.gif)
 </p>
 
 ---
@@ -31,7 +29,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  flutter_glass_appbar: ^0.0.3
+  flutter_glass_appbar: ^0.0.4
 ```
 
 Then run:

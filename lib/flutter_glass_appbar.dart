@@ -5,8 +5,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class GlassAppBar extends StatefulWidget implements PreferredSizeWidget {
-  const GlassAppBar({
+class FlutterGlassAppBar extends StatefulWidget implements PreferredSizeWidget {
+  const FlutterGlassAppBar({
     super.key,
     this.title,
     this.titleWidget,
@@ -98,10 +98,10 @@ class GlassAppBar extends StatefulWidget implements PreferredSizeWidget {
       );
 
   @override
-  State<GlassAppBar> createState() => _GlassAppBarState();
+  State<FlutterGlassAppBar> createState() => _GlassAppBarState();
 }
 
-class _GlassAppBarState extends State<GlassAppBar> {
+class _GlassAppBarState extends State<FlutterGlassAppBar> {
   bool _isScrolled = false;
 
   @override
@@ -133,7 +133,8 @@ class _GlassAppBarState extends State<GlassAppBar> {
       elevation: widget.elevation,
       scrolledUnderElevation: widget.scrolledUnderElevation,
       backgroundColor: _isScrolled
-          ? (widget.scrolledColor ?? Colors.white.withOpacity(widget.glassOpacity))
+          ? (widget.scrolledColor ??
+              Colors.white.withAlpha((widget.glassOpacity * 255).round()))
           : widget.backgroundColor,
       foregroundColor: widget.foregroundColor,
       shadowColor: widget.shadowColor,
@@ -158,20 +159,17 @@ class _GlassAppBarState extends State<GlassAppBar> {
                 child: Container(
                   decoration: BoxDecoration(
                     border: Border.all(
-                      color: (widget.glassBorderColor ?? widget.glassColor).withOpacity(
-                        0.2,
-                      ),
+                      color: (widget.glassBorderColor ?? widget.glassColor)
+                          .withAlpha((0.2 * 255).round()),
                     ),
                     gradient: LinearGradient(
                       begin: widget.glassGradientBegin,
                       end: widget.glassGradientEnd,
                       colors: [
-                        widget.glassColor.withOpacity(
-                          widget.glassGradientTopOpacity,
-                        ),
-                        widget.glassColor.withOpacity(
-                          widget.glassGradientBottomOpacity,
-                        ),
+                        widget.glassColor
+                            .withAlpha((widget.glassGradientTopOpacity * 255).round()),
+                        widget.glassColor
+                            .withAlpha((widget.glassGradientBottomOpacity * 255).round()),
                       ],
                     ),
                   ),
