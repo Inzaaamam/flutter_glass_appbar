@@ -133,7 +133,7 @@ class _GlassAppBarState extends State<GlassAppBar> {
       elevation: widget.elevation,
       scrolledUnderElevation: widget.scrolledUnderElevation,
       backgroundColor: _isScrolled
-          ? (widget.scrolledColor ?? Colors.white.withValues(alpha: widget.glassOpacity))
+          ? (widget.scrolledColor ?? Colors.white.withOpacity(widget.glassOpacity))
           : widget.backgroundColor,
       foregroundColor: widget.foregroundColor,
       shadowColor: widget.shadowColor,
@@ -158,19 +158,19 @@ class _GlassAppBarState extends State<GlassAppBar> {
                 child: Container(
                   decoration: BoxDecoration(
                     border: Border.all(
-                      color: (widget.glassBorderColor ?? widget.glassColor).withValues(
-                        alpha: 0.2,
+                      color: (widget.glassBorderColor ?? widget.glassColor).withOpacity(
+                        0.2,
                       ),
                     ),
                     gradient: LinearGradient(
                       begin: widget.glassGradientBegin,
                       end: widget.glassGradientEnd,
                       colors: [
-                        widget.glassColor.withValues(
-                          alpha: widget.glassGradientTopOpacity,
+                        widget.glassColor.withOpacity(
+                          widget.glassGradientTopOpacity,
                         ),
-                        widget.glassColor.withValues(
-                          alpha: widget.glassGradientBottomOpacity,
+                        widget.glassColor.withOpacity(
+                          widget.glassGradientBottomOpacity,
                         ),
                       ],
                     ),
